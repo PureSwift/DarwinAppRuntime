@@ -9,6 +9,7 @@ import DarwinDefaults
 import DarwinDevice
 import DarwinDocuments
 import DarwinFiles
+import DarwinFonts
 import DarwinGraphics
 import DarwinHost
 import DarwinLocation
@@ -58,6 +59,7 @@ public enum HostApp {
             DarwinBackgroundTasks.self,
             DarwinClipboard.self,
             DarwinText.self,
+            DarwinFonts.self,
             DarwinSecrets.self,
             DarwinAuthentication.self,
             DarwinContacts.self,

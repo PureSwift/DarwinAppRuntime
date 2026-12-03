@@ -52,6 +52,7 @@ let package = Package(
         .library(name: "DarwinBackgroundTasks", targets: ["DarwinBackgroundTasks"]),
         .library(name: "DarwinClipboard", targets: ["DarwinClipboard"]),
         .library(name: "DarwinText", targets: ["DarwinText"]),
+        .library(name: "DarwinFonts", targets: ["DarwinFonts"]),
         .library(name: "DarwinSecrets", targets: ["DarwinSecrets"]),
         .library(name: "DarwinAuthentication", targets: ["DarwinAuthentication"]),
         .library(name: "DarwinContacts", targets: ["DarwinContacts"]),
@@ -258,6 +259,15 @@ let package = Package(
             swiftSettings: host
         ),
 
+        // MARK: - Fonts
+
+        // The fonts contract: AppRuntime's `HostFontFace` over Core Text.
+        .target(
+            name: "DarwinFonts",
+            dependencies: ["DarwinHost", "DarwinFiles", runtime("RuntimeFonts"), runtime("DynamicFonts")],
+            swiftSettings: host
+        ),
+
         // MARK: - Secrets and sign-in
 
         // The secrets contract: AppRuntime's `HostSecrets` over the Keychain.
@@ -324,7 +334,7 @@ let package = Package(
             dependencies: [
                 "DarwinHost", "DarwinBluetooth", "DarwinLocation", "DarwinMotion", "DarwinNFC",
                 "DarwinDevice", "DarwinNetworking", "DarwinUI", "DarwinGraphics", "DarwinWebKit",
-                "DarwinFiles", "DarwinDefaults", "DarwinModelStore", "DarwinDocuments", "DarwinNotifications", "DarwinMedia", "DarwinBackgroundTasks", "DarwinClipboard", "DarwinText", "DarwinSecrets", "DarwinAuthentication", "DarwinContacts", "DarwinPhotos", "DarwinCamera", "DarwinCalendar", runtime("RuntimeFormatting"), runtime("CRuntime"),
+                "DarwinFiles", "DarwinDefaults", "DarwinModelStore", "DarwinDocuments", "DarwinNotifications", "DarwinMedia", "DarwinBackgroundTasks", "DarwinClipboard", "DarwinText", "DarwinFonts", "DarwinSecrets", "DarwinAuthentication", "DarwinContacts", "DarwinPhotos", "DarwinCamera", "DarwinCalendar", runtime("RuntimeFormatting"), runtime("CRuntime"),
             ],
             swiftSettings: host
         ),
@@ -345,7 +355,7 @@ let package = Package(
                 runtime("DynamicNotifications"), runtime("DynamicMedia"), runtime("DynamicBackgroundTasks"),
                 runtime("DynamicClipboard"), runtime("DynamicText"), runtime("DynamicSecrets"),
                 runtime("DynamicAuthentication"), runtime("DynamicContacts"), runtime("DynamicPhotos"),
-                runtime("DynamicCamera"), runtime("DynamicCalendar"),
+                runtime("DynamicCamera"), runtime("DynamicCalendar"), runtime("DynamicFonts"),
             ]
         ),
         .executableTarget(
@@ -376,6 +386,8 @@ let package = Package(
         .testTarget(name: "DarwinMediaTests", dependencies: ["DarwinMedia"], swiftSettings: host),
         .testTarget(name: "DarwinBackgroundTasksTests", dependencies: ["DarwinBackgroundTasks"], swiftSettings: host),
         .testTarget(name: "DarwinClipboardTests", dependencies: ["DarwinClipboard"], swiftSettings: host),
+        .testTarget(name: "DarwinFontsTests", dependencies: ["DarwinFonts", runtime("DynamicFonts"), runtime("RuntimeFonts")],
+                    resources: [.copy("Fixtures")], swiftSettings: host),
         .testTarget(name: "DarwinTextTests", dependencies: ["DarwinText"], swiftSettings: host),
         .testTarget(name: "DarwinSecretsTests", dependencies: ["DarwinSecrets", "DarwinAuthentication"], swiftSettings: host),
         .testTarget(name: "DarwinContactsTests", dependencies: ["DarwinContacts"], swiftSettings: host),

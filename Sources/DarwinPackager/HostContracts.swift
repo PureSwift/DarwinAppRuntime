@@ -10,6 +10,7 @@ import DynamicDefaults
 import DynamicDocuments
 import DynamicDevice
 import DynamicFiles
+import DynamicFonts
 import DynamicFormatting
 import DynamicGraphics
 import DynamicLocation
@@ -127,6 +128,7 @@ public enum HostContracts {
             Module(name: "DarwinText", descriptors: [
                 TextStorageProxy.descriptor, TextStorageDelegateProxy.descriptor, TextCallbackProxy.descriptor,
             ]),
+            Module(name: "DarwinFonts", descriptors: [FontFaceProxy.descriptor]),
             Module(name: "DarwinSecrets", descriptors: [SecretsProxy.descriptor, SecretCallbackProxy.descriptor]),
             Module(name: "DarwinAuthentication", descriptors: [
                 WebAuthenticationProxy.descriptor, WebAuthenticationCallbackProxy.descriptor,
