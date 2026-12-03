@@ -87,7 +87,11 @@ struct GLTests {
     /// ExampleGL's kind of frame through a surface: GLSL ES shaders, a
     /// buffer, and framebuffer 0, which is the one bound when the frame
     /// began, as AppKit binds a layer-backed view's.
-    @Test func drawsAFrame() throws {
+    ///
+    /// Only where OpenGL makes a context: the virtual machines CI runs on
+    /// have none.
+    @Test(.enabled(if: DesktopSurfaceContext() != nil, "OpenGL makes no context here"))
+    func drawsAFrame() throws {
         let context = try #require(DesktopSurfaceContext())
         context.context.makeCurrentContext()
         defer { NSOpenGLContextClear.clear() }
