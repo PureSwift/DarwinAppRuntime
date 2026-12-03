@@ -144,7 +144,10 @@ public enum HostContracts {
                 CalendarsProxy.descriptor, CalendarRecordProxy.descriptor, CalendarEventRecordProxy.descriptor,
                 CalendarCallbackProxy.descriptor, CalendarsDelegateProxy.descriptor,
             ]),
-            Module(name: "DarwinMedia", descriptors: [MediaPlaybackProxy.descriptor, MediaPlaybackDelegateProxy.descriptor]),
+            Module(name: "DarwinMedia", descriptors: [
+                MediaPlaybackProxy.descriptor, MediaPlaybackDelegateProxy.descriptor,
+                MediaMetadataProxy.descriptor, MediaMetadataCallbackProxy.descriptor,
+            ]),
             Module(name: "DarwinModelStore", descriptors: [
                 ModelStoreProxy.descriptor, ModelSchemaProxy.descriptor, ModelEntityProxy.descriptor,
                 ModelPropertyProxy.descriptor, ModelFetchProxy.descriptor, ModelPredicateProxy.descriptor,
