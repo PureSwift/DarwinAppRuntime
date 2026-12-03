@@ -34,7 +34,8 @@ final class GuestRecord: NDEFRecord {
     @Test func contractsListEverything() {
         let names = DarwinNFC.contracts.map(\.name)
         #expect(names == [
-            NFCReaderProxy.descriptor.name, NFCReaderDelegateProxy.descriptor.name, NFCTagProxy.descriptor.name,
+            NFCReaderProxy.descriptor.name, NFCReaderDelegateProxy.descriptor.name,
+            NFCAvailabilityCallbackProxy.descriptor.name, NFCTagProxy.descriptor.name,
             NDEFMessageProxy.descriptor.name, NDEFRecordProxy.descriptor.name,
         ], "on every platform, so apps that use NFC start without it")
     }
