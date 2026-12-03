@@ -74,10 +74,16 @@ public final class DarwinLocationManager: NSObject, LocationManager, CLLocationM
         LocationMapping.accuracyAuthorization(sharedStatusManager.accuracyAuthorization).rawValue
     }
 
-    /// CoreLocation warns that this can block the main thread; the contract
-    /// is synchronous, so it's called anyway.
-    public static func isLocationServicesEnabled() -> Bool {
-        CLLocationManager.locationServicesEnabled()
+    /// CoreLocation warns that this can block the main thread, so it's
+    /// asked on a global queue and answered on main.
+    public static func isLocationServicesEnabled(_ callback: any LocationServicesCallback) {
+        nonisolated(unsafe) let callback = callback
+        DispatchQueue.global(qos: .userInitiated).async {
+            let enabled = CLLocationManager.locationServicesEnabled()
+            onMain {
+                callback.didGetServicesEnabled(enabled)
+            }
+        }
     }
 
     public static func isHeadingAvailable() -> Bool {
