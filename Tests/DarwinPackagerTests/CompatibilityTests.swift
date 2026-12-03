@@ -169,6 +169,6 @@ import Testing
         #expect(macos["org.pureswift.background.Callback"] != nil)
         #expect(macos["org.pureswift.media.PlaybackDelegate"] != nil)
         #expect(macos["org.pureswift.runtime.Bundle"] != nil)
-        #expect(ios.count == macos.count + 5)
+        #expect(ios.count == macos.count + 6, "NFC's six contracts are iOS-only")
     }
 }
