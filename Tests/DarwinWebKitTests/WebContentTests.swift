@@ -154,13 +154,17 @@ struct WebContentTests {
         var start = delegate.events.count
         page.evaluateJavaScript("document.getElementById('here').click()", request: 1)
         try await delegate.wait(for: "script 1", after: start)
-        #expect(delegate.events.dropFirst(start).contains { $0.hasPrefix("ask about:blank#two kind ") })
-        #expect(!delegate.events.dropFirst(start).contains("url about:blank#two"), "refused")
+        // The link's URL as WebKit resolves "#two": macOS 26's makes it a
+        // path, "about:blank%23two".
+        let asked = delegate.events.dropFirst(start).first { $0.hasPrefix("ask about:blank") }
+        let two = try #require(asked?.split(separator: " ").dropFirst().first.map(String.init), "\(delegate.events)")
+        #expect(["about:blank#two", "about:blank%23two"].contains(two))
+        #expect(!delegate.events.dropFirst(start).contains("url \(two)"), "refused")
 
         delegate.allows = { _ in true }
         start = delegate.events.count
         page.evaluateJavaScript("document.getElementById('here').click()", request: 2)
-        try await delegate.wait(for: "url about:blank#two", after: start)
+        try await delegate.wait(for: "url \(two)", after: start)
     }
 
     @Test func remoteLoadsNeedTheNetworkCapability() async throws {
