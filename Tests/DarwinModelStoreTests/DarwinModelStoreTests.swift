@@ -195,13 +195,13 @@ final class DarwinModelStoreTests {
         }
         #expect(mismatches.isEmpty, "\(mismatches.joined(separator: "\n"))")
 
-        // Where CoreModel's evaluator is wrong, the store is right:
-        // - its substring search steps through the pattern with the subject's
-        //   indices, so after the two bytes of "É" it finds "ra" in "Édsger";
-        // - it doesn't read `[d]`.
+        // Substrings of wider characters: CoreModel's evaluator found "ra" in
+        // "Édsger" until 2.11.2, which this package needs.
         let containsRA = compare("name", .contains, .string("ra"))
-        #expect(try await reference.fetchID(FetchRequest(entity: "Person", predicate: containsRA)) == ["edsger", "grace"])
+        #expect(try await reference.fetchID(FetchRequest(entity: "Person", predicate: containsRA)) == ["grace"])
         #expect(try await store.fetchID(FetchRequest(entity: "Person", predicate: containsRA)) == ["grace"])
+        // Where CoreModel's evaluator is wrong, the store is right: it
+        // doesn't read `[d]`.
         let beginsWithE = compare("name", .beginsWith, .string("e"), [.caseInsensitive, .diacriticInsensitive])
         #expect(try await reference.fetchID(FetchRequest(entity: "Person", predicate: beginsWithE)) == [])
         #expect(try await store.fetchID(FetchRequest(entity: "Person", predicate: beginsWithE)) == ["edsger"])
