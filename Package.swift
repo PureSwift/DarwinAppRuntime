@@ -68,7 +68,7 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.5.0"),
         // The model store's Core Data backend, `CoreDataModel`. AppRuntime
         // depends on CoreModel itself.
-        .package(url: "https://github.com/PureSwift/CoreModel.git", from: "2.11.1"),
+        .package(url: "https://github.com/PureSwift/CoreModel.git", from: "2.11.2"),
     ],
     targets: [
 
