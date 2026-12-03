@@ -22,6 +22,7 @@ public enum DarwinNFC: HostModule {
         [
             NFCReaderProxy.descriptor,
             NFCReaderDelegateProxy.descriptor,
+            NFCAvailabilityCallbackProxy.descriptor,
             NFCTagProxy.descriptor,
             NDEFMessageProxy.descriptor,
             NDEFRecordProxy.descriptor,
@@ -47,6 +48,7 @@ public enum DarwinNFC: HostModule {
         NDEFMessageProxy.register(DarwinNDEFMessage.self, in: registrar)
         NDEFRecordProxy.register(DarwinNDEFRecord.self, in: registrar)
         NFCReaderDelegateProxy.registerInterface(in: registrar)
+        NFCAvailabilityCallbackProxy.registerInterface(in: registrar)
         #endif
     }
 
