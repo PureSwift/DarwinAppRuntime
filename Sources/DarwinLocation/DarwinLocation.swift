@@ -11,6 +11,7 @@ public enum DarwinLocation: HostModule {
         [
             LocationManagerProxy.descriptor,
             LocationManagerDelegateProxy.descriptor,
+            LocationServicesCallbackProxy.descriptor,
             LocationProxy.descriptor,
             HeadingProxy.descriptor,
         ]
@@ -19,6 +20,7 @@ public enum DarwinLocation: HostModule {
     public static func register(in registrar: some ContractRegistrar) {
         LocationManagerProxy.register(DarwinLocationManager.self, in: registrar)
         LocationManagerDelegateProxy.registerInterface(in: registrar)
+        LocationServicesCallbackProxy.registerInterface(in: registrar)
         LocationProxy.register(DarwinLocationFix.self, in: registrar)
         HeadingProxy.register(DarwinHeading.self, in: registrar)
     }
