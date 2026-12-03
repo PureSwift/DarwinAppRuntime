@@ -326,9 +326,10 @@ final class FixedAuthorizationManager: CLLocationManager {
     @Test func headingIsUnavailableOnMacOS() async {
         #expect(!DarwinLocationManager.isHeadingAvailable())
         manager.startUpdatingHeading()
-        #expect(delegate.events.isEmpty, "not inside the guest's call")
+        #expect(delegate.nonAuthorization.isEmpty, "not inside the guest's call")
         await nextMainTurn()
-        #expect(delegate.events == [.failure(LocationError.headingFailure.rawValue)])
+        // Core Location may report the authorization on its own meanwhile.
+        #expect(delegate.nonAuthorization == [.failure(LocationError.headingFailure.rawValue)])
     }
     #endif
 }
