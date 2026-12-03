@@ -50,6 +50,7 @@ them.
 | `DarwinBackgroundTasks` | `BackgroundTasks`: work the system runs while the app is closed, and time to finish something, over `BGTaskScheduler` and `beginBackgroundTask`, through AppRuntime's `HostBackgroundTasks` |
 | `DarwinClipboard` | `Clipboard`: copying and pasting text, links and images through the system's pasteboard, through AppRuntime's `HostClipboard` |
 | `DarwinText` | `TextStorage`: texts the host holds and the user edits, in `TextEditor` views over `UITextView` and `NSTextView`, through AppRuntime's `HostTextStorage` |
+| `DarwinFonts` | `FontFace`: the system's fonts and the bundle's for a guest that draws text itself (glyphs, shaped lines, glyph images, outlines) over Core Text, through AppRuntime's `HostFontFace` |
 | `DarwinSecrets`, `DarwinAuthentication` | `Secrets` and `WebAuthentication`: the app's secrets in the Keychain, and signing in with the system's browser, through AppRuntime's `HostSecrets` and `HostWebAuthentication` |
 | `DarwinContacts` | `Contacts`: the user's address book through `CNContactStore`, through AppRuntime's `HostContacts` |
 | `DarwinPhotos` | `Photos`: the user's photo library through PhotoKit, through AppRuntime's `HostPhotos`, and the renderer's `Photo` views from PhotoKit's thumbnails |
