@@ -71,7 +71,7 @@ public enum HostContracts {
             ]),
             Module(name: "DarwinLocation", descriptors: [
                 LocationManagerProxy.descriptor, LocationManagerDelegateProxy.descriptor,
-                LocationProxy.descriptor, HeadingProxy.descriptor,
+                LocationServicesCallbackProxy.descriptor, LocationProxy.descriptor, HeadingProxy.descriptor,
             ]),
             Module(name: "DarwinMotion", descriptors: [
                 MotionManagerProxy.descriptor, MotionManagerDelegateProxy.descriptor,
@@ -81,7 +81,7 @@ public enum HostContracts {
             ]),
             // CoreNFC is iOS-only: on macOS the contracts aren't registered.
             Module(name: "DarwinNFC", descriptors: [
-                NFCReaderProxy.descriptor, NFCReaderDelegateProxy.descriptor,
+                NFCReaderProxy.descriptor, NFCReaderDelegateProxy.descriptor, NFCAvailabilityCallbackProxy.descriptor,
                 NFCTagProxy.descriptor, NDEFMessageProxy.descriptor, NDEFRecordProxy.descriptor,
             ], platforms: [.ios, .iosSimulator]),
             Module(name: "DarwinDevice", descriptors: [
