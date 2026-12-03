@@ -341,6 +341,7 @@ final class FixedAuthorizationManager: CLLocationManager {
         #expect(DarwinLocation.contracts.map(\.name) == [
             "org.pureswift.location.LocationManager",
             "org.pureswift.location.LocationManagerDelegate",
+            "org.pureswift.location.ServicesCallback",
             "org.pureswift.location.Location",
             "org.pureswift.location.Heading",
         ])
@@ -350,7 +351,26 @@ final class FixedAuthorizationManager: CLLocationManager {
         let registrar = RecordingRegistrar()
         DarwinLocation.register(in: registrar)
         #expect(registrar.registered.map(\.descriptor) == DarwinLocation.contracts)
-        #expect(registrar.registered.map(\.hasStatics) == [true, false, true, true], "the delegate is a callback interface")
+        #expect(registrar.registered.map(\.hasStatics) == [true, false, false, true, true], "the delegate and the services callback are callback interfaces")
+    }
+
+    @Test func servicesEnabledIsAnsweredOnMainLater() async {
+        final class Answer: LocationServicesCallback {
+            var enabled: Bool?
+            var onMain = false
+            func didGetServicesEnabled(_ enabled: Bool) {
+                self.enabled = enabled
+                onMain = Thread.isMainThread
+            }
+        }
+        let answer = Answer()
+        DarwinLocationManager.isLocationServicesEnabled(answer)
+        for _ in 0..<200 where answer.enabled == nil {
+            try? await Task.sleep(for: .milliseconds(10))
+            await nextMainTurn()
+        }
+        #expect(answer.enabled == CLLocationManager.locationServicesEnabled())
+        #expect(answer.onMain)
     }
 
     @Test func usedByAnyOfItsContracts() {
