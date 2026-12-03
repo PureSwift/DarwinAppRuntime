@@ -55,8 +55,9 @@ public final class DarwinNFCReader: NFCReader {
         session?.invalidate()
     }
 
-    public static func availability() -> Int32 {
-        (NFCReaderSession.readingAvailable ? NFCAvailability.available : .unsupported).rawValue
+    /// CoreNFC knows at once, so it's answered before this returns.
+    public static func availability(_ callback: any NFCAvailabilityCallback) {
+        callback.didGetAvailability((NFCReaderSession.readingAvailable ? NFCAvailability.available : .unsupported).rawValue)
     }
 
     public static func make(_ delegate: any NFCReaderDelegate) -> DarwinNFCReader {
