@@ -143,6 +143,13 @@ final class RecordingStreamDelegate: AudioStreamDelegate {
         #expect(abs(Int(decoded.buffer.frameLength) - 22050) < 100)
     }
 
+    /// The rate the host app starts with, asked of a real engine: a host
+    /// with no output device gets 48 kHz.
+    @Test func theDeviceRateIsAsked() {
+        let rate = AVAudioPlatform.deviceRate()
+        #expect(rate >= 8000 && rate <= 384_000)
+    }
+
     @Test func whatIsNotSoundIsRefused() throws {
         let (output, _) = try output()
         let load = RecordingLoad()
