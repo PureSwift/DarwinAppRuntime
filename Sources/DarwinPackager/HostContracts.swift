@@ -1,3 +1,4 @@
+import DynamicAudio
 import DynamicAuthentication
 import DynamicBackgroundTasks
 import DynamicBluetooth
@@ -149,6 +150,10 @@ public enum HostContracts {
             Module(name: "DarwinMedia", descriptors: [
                 MediaPlaybackProxy.descriptor, MediaPlaybackDelegateProxy.descriptor,
                 MediaMetadataProxy.descriptor, MediaMetadataCallbackProxy.descriptor,
+            ]),
+            Module(name: "DarwinAudio", descriptors: [
+                AudioOutputProxy.descriptor, AudioOutputDelegateProxy.descriptor, SoundLoadCallbackProxy.descriptor,
+                SoundProxy.descriptor, VoiceProxy.descriptor, AudioStreamProxy.descriptor, AudioStreamDelegateProxy.descriptor,
             ]),
             Module(name: "DarwinModelStore", descriptors: [
                 ModelStoreProxy.descriptor, ModelSchemaProxy.descriptor, ModelEntityProxy.descriptor,
