@@ -1,3 +1,4 @@
+import DarwinAudio
 import DarwinAuthentication
 import DarwinBackgroundTasks
 import DarwinBluetooth
@@ -56,6 +57,7 @@ public enum HostApp {
             DarwinDocuments.self,
             DarwinNotifications.self,
             DarwinMedia.self,
+            DarwinAudio.self,
             DarwinBackgroundTasks.self,
             DarwinClipboard.self,
             DarwinText.self,

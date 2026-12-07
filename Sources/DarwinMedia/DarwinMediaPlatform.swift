@@ -36,12 +36,9 @@ final class DarwinMediaPlatform: MediaPlatform {
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         // Media, not a game: it silences other apps' sound, and plays with
-        // the ring/silent switch on silent.
-        do {
-            try session.setCategory(.playback, mode: .default)
-        } catch {
-            AppHost.logger.error("Couldn't set the audio session's category: \(error.localizedDescription, privacy: .public)")
-        }
+        // the ring/silent switch on silent. The session is shared with
+        // `DarwinAudio`, and media's needs win.
+        HostAudioSession.set(.media, for: "DarwinMedia")
         let center = NotificationCenter.default
         observers = [
             center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
