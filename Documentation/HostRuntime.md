@@ -104,6 +104,7 @@ It depends on AppRuntime without the `GuestExports` trait (§8):
 | `DarwinDocuments` | `Documents`: AppRuntime's `HostDocuments` over the platform's pickers and bookmarks (§5.7) |
 | `DarwinNotifications` | `Notifications` and `PushNotifications`: AppRuntime's `HostNotifications` over `UNUserNotificationCenter` and APNs (§5.8) |
 | `DarwinMedia` | `MediaPlayback`: AppRuntime's `HostMediaPlayback` over `AVPlayer`, what's playing in `MPNowPlayingInfoCenter`, and the `VideoPlayer` views (§5.9) |
+| `DarwinAudio` | `AudioOutput`: AppRuntime's `HostAudioOutput` over `AVAudioEngine`, decoding with `AVAudioFile` (§5.18) |
 | `DarwinBackgroundTasks` | `BackgroundTasks`: AppRuntime's `HostBackgroundTasks` over `BGTaskScheduler` (iOS) and `NSBackgroundActivityScheduler` (macOS) (§5.10) |
 | `DarwinClipboard` | `Clipboard`: AppRuntime's `HostClipboard` over `UIPasteboard` (iOS) and `NSPasteboard` (macOS) (§5.11) |
 | `DarwinText` | `TextStorage`: AppRuntime's `HostTextStorage` over `UITextView` (iOS) and `NSTextView` (macOS), and the `TextEditor` views (§5.12) |
@@ -239,6 +240,7 @@ behavior. These rules apply across all of them:
 | `Photos` | Photos (PhotoKit), through AppRuntime's `HostPhotos` | §5.15. |
 | `CameraCapture` | AVFoundation (`AVCaptureSession`), through AppRuntime's `HostCameraCapture` | §5.16. |
 | `Calendars` | EventKit (`EKEventStore`), through AppRuntime's `HostCalendars` | §5.17. |
+| `AudioOutput`, `Sound`, `Voice`, `AudioStream` | AVFoundation (`AVAudioEngine`, `AVAudioFile`), through AppRuntime's `HostAudioOutput` | §5.18. |
 | `WebContent` | WebKit | §5.3. |
 
 ### 5.2 Graphics
@@ -1000,6 +1002,55 @@ for `.full` and `NSCalendarsWriteOnlyAccessUsageDescription` for
 `.writeOnly`, each with `NSCalendarsUsageDescription` for systems before
 the two levels, on both platforms, and the macOS sandbox's
 `com.apple.security.personal-information.calendars`.
+
+### 5.18 Audio
+
+`DarwinAudio` registers `HostAudioOutput`
+(`Documentation/Contracts/Audio.md` in AppRuntime). It finds each file,
+decodes off the main thread, holds voices until they end and keeps to the
+voice limit. Its platform, `AVAudioPlatform`, gives each guest output an
+`AVAudioEngine` (`AVAudioOutput`):
+
+- **Sounds** are decoded by `AVAudioFile` and converted with
+  `AVAudioConverter` to 32-bit float at the device's rate, keeping one or
+  two channels.
+  - A sound loaded whole is one `AVAudioPCMBuffer`.
+  - A streaming one keeps its file, and its voice reads a quarter of a
+    second at a time.
+  - Bytes are written to a temporary file named for what they start with
+    (`RIFF` is WAV, `ID3` is MP3, …), since Core Audio goes by the
+    extension.
+  - It reads WAV, MP3, AAC, ALAC, FLAC and AIFF.
+- **A voice** is an `AVAudioPlayerNode` through an `AVAudioUnitVarispeed`
+  into the main mixer:
+  - The player node carries volume and pan, and the varispeed carries
+    rate, speed and pitch together.
+  - It's kept two buffers ahead. A count of loops schedules the buffer
+    again, and `−1` on a whole sound uses the player's own `.loops`.
+  - Each buffer's completion (`.dataRendered`) comes back on the main
+    queue. The last one ends the voice, which detaches its nodes.
+- **A stream** is an `AVAudioSourceNode` into the main mixer at the
+  stream's own rate, which the mixer converts:
+  - It reads a fifth of a second's queue. The main thread writes 16-bit
+    samples into it under an `os_unfair_lock`.
+  - The render block only tries the lock, so a contended render is
+    silence and nothing waits, and it allocates nothing.
+  - When the queue first falls below half after a write, it tells the
+    main queue.
+- **State:**
+  - An engine that won't start (no output device) gives no output, and
+    the guest's is `unavailable`.
+  - A configuration change (new headphones, another default device)
+    restarts the engine and its playing voices.
+  - On iOS, an interruption is `interrupted` until it ends. The engine
+    pauses in the background and starts again in the foreground.
+- **The session** is shared with `DarwinMedia` through `HostAudioSession`:
+  - Media takes `.playback`.
+  - A game takes `.soloAmbient`, or `.ambient` once it mixes with others.
+  - Media wins, so a music app's effects still play on silent.
+- **Tests** run the engine in offline manual rendering with no device,
+  and measure what it mixes: pan, volume, loops, rate, a voice's end, a
+  stream's queue and its pause.
 
 ## 6. Built-in contracts
 
