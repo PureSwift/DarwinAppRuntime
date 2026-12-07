@@ -61,7 +61,10 @@ public final class AVAudioPlatform: AudioPlatform {
         #if os(iOS)
         let rate = AVAudioSession.sharedInstance().sampleRate
         #else
-        let rate = AVAudioEngine().outputNode.outputFormat(forBus: 0).sampleRate
+        // The node points back into its engine, which must outlive the
+        // question: a temporary engine is released before it's answered.
+        let engine = AVAudioEngine()
+        let rate = withExtendedLifetime(engine) { engine.outputNode.outputFormat(forBus: 0).sampleRate }
         #endif
         return rate > 0 ? rate : 48000
     }
