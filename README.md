@@ -17,7 +17,10 @@ turns one into an app that runs on Apple platforms:
 **Status:** implemented. AppRuntime's `ExampleUI` packages with `darwin-app`
 and runs in the iOS Simulator: it renders, and taps, typing, the lazy list
 and navigation all reach the guest and back. It also packages and launches on
-macOS. Framework paths that need hardware (Bluetooth, NFC, motion, location
+macOS. AppRuntime's sprite game, `ExampleSprites`, plays on macOS: its GL
+surface draws the scene, a drag and the arrow keys move the ship, and it
+played for minutes. Its sound hasn't been listened to, and it hasn't run in
+the iOS Simulator yet. Framework paths that need hardware (Bluetooth, NFC, motion, location
 fixes) are unit-tested through their mappings, and haven't run on a device.
 Each design document lists where the implementation differs.
 
