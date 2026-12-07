@@ -47,6 +47,7 @@ them.
 | `DarwinDocuments` | `Documents`: the user's files through the platform's pickers and bookmarks, through AppRuntime's `HostDocuments` |
 | `DarwinNotifications` | `Notifications` and `PushNotifications`: local notifications, their buttons and push, over `UNUserNotificationCenter` and APNs, through AppRuntime's `HostNotifications` |
 | `DarwinMedia` | `MediaPlayback`: songs, podcasts and video over `AVPlayer`, what's playing on the lock screen and in Control Center, and `VideoPlayer` views, through AppRuntime's `HostMediaPlayback` |
+| `DarwinAudio` | `AudioOutput`: a game's effects, music and generated sound, mixed by `AVAudioEngine` and decoded by `AVAudioFile`, through AppRuntime's `HostAudioOutput` |
 | `DarwinBackgroundTasks` | `BackgroundTasks`: work the system runs while the app is closed, and time to finish something, over `BGTaskScheduler` and `beginBackgroundTask`, through AppRuntime's `HostBackgroundTasks` |
 | `DarwinClipboard` | `Clipboard`: copying and pasting text, links and images through the system's pasteboard, through AppRuntime's `HostClipboard` |
 | `DarwinText` | `TextStorage`: texts the host holds and the user edits, in `TextEditor` views over `UITextView` and `NSTextView`, through AppRuntime's `HostTextStorage` |
